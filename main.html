@@ -1,35 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <title>To-do Orçamento</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Freelancer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
+    <main class="container">
+        <header>
+            <h1>Calculadora de Orçamento</h1>
+        </header>
 
-  <h1>Lista de Tarefas</h1>
+        <section class="card">
+            <h3>Nova Tarefa</h3>
+            <label for="tarefa">Descrição:</label>
+            <input type="text" id="tarefa" placeholder="Ex: Logotipo">
 
-  <div class="form">
-    <input type="text" id="tarefa" placeholder="Nome da tarefa">
-    <input type="number" id="horas" placeholder="Horas">
-    <button onclick="adicionarTarefa()">Adicionar</button>
-  </div>
+            <label for="horas">Horas:</label>
+            <input type="number" id="horas" min="1">
 
-  <ul id="lista"></ul>
+            <label for="valorHoraTarefa">Valor/Hora (R$):</label>
+            <input type="number" id="valorHoraTarefa" min="0">
 
-  <button class="orcamento-btn" onclick="gerarOrcamento()">Gerar Orçamento</button>
+            <label for="urgencia">Prazo:</label>
+            <select id="urgencia">
+                <option value="1">Padrão</option>
+                <option value="1.2">Urgente (+20%)</option>
+                <option value="1.5">Muito Urgente (+50%)</option>
+            </select>
 
-</div>
+            <button onclick="adicionarTarefa()">Adicionar Item</button>
+        </section>
 
-<div class="orcamento" id="orcamento">
-  <h1>Orçamento</h1>
-  <ul id="resumo"></ul>
-  <h2 id="total"></h2>
-  <button onclick="voltar()">Voltar</button>
-</div>
+        <section class="card">
+            <h3>Itens do Projeto</h3>
+            <ul id="lista">
+                <li class="empty-msg">Nenhuma tarefa adicionada.</li>
+            </ul>
+            <button onclick="gerarOrcamento()">Calcular Orçamento Final</button>
+        </section>
 
-<script src="scripts.js"></script>
+        <section id="orcamento" class="card" style="display: none;">
+            <h2>Resumo do Orçamento</h2>
+            <p id="data-emissao"></p>
+
+            <table border="1" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Prazo</th>
+                        <th>Horas</th>
+                        <th>Total Líquido</th>
+                    </tr>
+                </thead>
+                <tbody id="resumo-tabela"></tbody>
+            </table>
+
+            <div class="total-area">
+                <p><small>* Valores com dedução de 5% de imposto.</small></p>
+                <h3>Total a Receber: <span id="total">R$ 0,00</span></h3>
+                <button onclick="voltar()">Limpar / Editar</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>

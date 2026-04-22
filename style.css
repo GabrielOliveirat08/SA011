@@ -1,101 +1,208 @@
+/* 1. Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #ffffff; /* Fundo branco */
-  color: #000000;      /* Texto preto */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #f0f0f0; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 10px; /* Padding reduzido para celulares */
 }
 
-.container, .orcamento {
-  background: white;
-  padding: 30px;
-  border: 2px solid #000000; /* Borda preta sólida */
-  border-radius: 0px;        /* Estilo mais "sharp"/quadrado */
-  width: 350px;
+/* 2. Container Principal (Adaptável) */
+.container {
+    background: #ffffff;
+    padding: 20px;
+    border: 4px solid #000; 
+    width: 100%;
+    max-width: 700px; /* Tamanho ideal para leitura em desktop */
+    box-shadow: 6px 6px 0px #000; /* Sombra menor no mobile */
+    transition: box-shadow 0.2s ease;
 }
 
-h1, h2 {
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.card {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
 }
 
-.form {
-  display: flex;
-  flex-direction: column; /* Empilha os elementos um em cima do outro */
-  gap: 10px;
-  margin-bottom: 20px;
+/* 3. Tipografia Responsiva */
+h1 { 
+    font-size: clamp(1.4rem, 5vw, 2rem); /* Tamanho varia entre 1.4rem e 2rem conforme a tela */
+    text-transform: uppercase;
+    font-weight: 900;
+    margin-bottom: 15px;
+    border-bottom: 4px solid #000; 
+    padding-bottom: 10px; 
 }
 
-/* Se quiser que o nome e as horas fiquem lado a lado, mas o botão embaixo: */
-.form-inputs {
-  display: flex;
-  gap: 10px;
+h2, h3 {
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    text-transform: uppercase;
+    font-weight: 900;
+    margin-bottom: 10px;
 }
 
-input {
-  padding: 10px;
-  border: 1px solid #000000;
-  border-radius: 0px;
-  outline: none;
-  background: transparent;
+/* 4. Formulário e Inputs */
+label {
+    display: block;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin: 10px 0 5px 0;
 }
 
-input:focus {
-  background: #f0f0f0; /* Cinza bem claro ao focar */
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 3px solid #000;
+    font-size: 16px; /* Importante: 16px evita zoom automático no iOS */
+    font-family: inherit;
+    outline: none;
+    background: #fff;
+    margin-bottom: 10px;
 }
 
+input:focus, select:focus {
+    background: #ffff00;
+}
+
+/* 5. Botões (Fáceis de clicar em qualquer tela) */
 button {
-  padding: 10px;
-  background: #000000; /* Botão preto */
-  color: #ffffff;      /* Texto branco */
-  border: 1px solid #000000;
-  border-radius: 0px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s ease;
+    width: 100%;
+    padding: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 3px solid #000;
+    transition: all 0.1s;
+    margin-top: 10px;
+    background: #a2d2ff;
+    color: #000;
+    font-size: 14px;
 }
 
 button:hover {
-  background: #ffffff; /* Inverte as cores no hover */
-  color: #000000;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px #000;
 }
 
-ul {
-  list-style: none;
-  padding: 0;
+button:active {
+    transform: translate(0, 0);
+    box-shadow: 0px 0px 0px #000;
 }
 
-li {
-  border-bottom: 1px solid #000000; /* Linha divisória simples */
-  margin: 5px 0;
-  padding: 10px 5px;
-  display: flex;
-  justify-content: space-between;
+button[onclick="gerarOrcamento()"] { background: #000; color: #fff; }
+button[onclick="voltar()"] { background: #ff4d4d; color: white; }
+
+/* 6. Lista de Tarefas */
+#lista {
+    list-style: none;
+    margin: 15px 0;
 }
 
-/* Estilos específicos para a tela de Orçamento */
-.orcamento {
-  display: none;
+#lista li {
+    background: #fff;
+    border: 3px solid #000;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    box-shadow: 4px 4px 0px #000;
+    word-wrap: break-word; /* Evita que textos longos estourem a caixa */
 }
 
-.orcamento-btn {
-  width: 100%;
-  margin-top: 20px;
-  background: transparent;
-  color: #000000;
+/* 7. Tabela Responsiva (O "Pulo do Gato") */
+.table-container {
+    width: 100%;
+    overflow-x: auto; /* Permite scroll horizontal em celulares */
+    -webkit-overflow-scrolling: touch;
+    margin: 20px 0;
+    border: 3px solid #000;
 }
 
-.orcamento-btn:hover {
-  background: #000000;
-  color: #ffffff;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px; /* Impede que a tabela fique espremida demais */
 }
 
-#total {
-  border-top: 3px solid #000000;
-  padding-top: 15px;
-  margin-top: 15px;
+th {
+    background: #000;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+td {
+    border-bottom: 2px solid #000;
+    padding: 12px;
+    font-size: 14px;
+    background: #fff;
+}
+
+/* 8. Resumo e Total */
+.total-area {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.total-area h3 {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    background: #fff;
+    display: block; /* Largura total no mobile */
+    padding: 10px;
+    border: 3px solid #000;
+}
+
+#data-emissao {
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* 9. Media Queries (Ajustes para Telas Maiores) */
+
+/* Para Tablets (iPad e similares) */
+@media (min-width: 600px) {
+    body { padding: 40px 20px; }
+    
+    .container {
+        padding: 30px;
+        box-shadow: 10px 10px 0px #000; /* Sombra "estilosa" no desktop */
+    }
+
+    button { font-size: 16px; }
+
+    .total-area h3 {
+        display: inline-block; /* Volta a ser compacto no desktop */
+        padding: 10px 20px;
+    }
+}
+
+/* Para Notebooks e Desktops */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 750px; /* Levemente maior para telas de notebook */
+    }
+    
+    input:hover, select:hover {
+        border-color: #555;
+    }
+}
+
+/* Ajuste para Impressão */
+@media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; border: 1px solid #000; width: 100%; max-width: 100%; }
+    button { display: none; }
 }
