@@ -1,5 +1,4 @@
-/* 1. Reset e Base */
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -12,17 +11,16 @@ body {
     justify-content: center;
     align-items: flex-start;
     min-height: 100vh;
-    padding: 20px 10px; /* Padding reduzido para celulares */
+    padding: 20px 10px; 
 }
 
-/* 2. Container Principal (Adaptável) */
 .container {
     background: #ffffff;
     padding: 20px;
     border: 4px solid #000; 
     width: 100%;
-    max-width: 700px; /* Tamanho ideal para leitura em desktop */
-    box-shadow: 6px 6px 0px #000; /* Sombra menor no mobile */
+    max-width: 700px; 
+    box-shadow: 6px 6px 0px #000; 
     transition: box-shadow 0.2s ease;
 }
 
@@ -32,9 +30,8 @@ body {
     border-bottom: 2px solid #eee;
 }
 
-/* 3. Tipografia Responsiva */
 h1 { 
-    font-size: clamp(1.4rem, 5vw, 2rem); /* Tamanho varia entre 1.4rem e 2rem conforme a tela */
+    font-size: clamp(1.4rem, 5vw, 2rem); 
     text-transform: uppercase;
     font-weight: 900;
     margin-bottom: 15px;
@@ -49,7 +46,6 @@ h2, h3 {
     margin-bottom: 10px;
 }
 
-/* 4. Formulário e Inputs */
 label {
     display: block;
     font-weight: bold;
@@ -62,7 +58,7 @@ input, select {
     width: 100%;
     padding: 12px;
     border: 3px solid #000;
-    font-size: 16px; /* Importante: 16px evita zoom automático no iOS */
+    font-size: 16px; 
     font-family: inherit;
     outline: none;
     background: #fff;
@@ -70,10 +66,9 @@ input, select {
 }
 
 input:focus, select:focus {
-    background: #ffff00;
+    background: #e7e7e5;
 }
 
-/* 5. Botões (Fáceis de clicar em qualquer tela) */
 button {
     width: 100%;
     padding: 15px;
@@ -99,9 +94,8 @@ button:active {
 }
 
 button[onclick="gerarOrcamento()"] { background: #000; color: #fff; }
-button[onclick="voltar()"] { background: #ff4d4d; color: white; }
+button[onclick="voltar()"] { background: #920101; color: white; }
 
-/* 6. Lista de Tarefas */
 #lista {
     list-style: none;
     margin: 15px 0;
@@ -114,13 +108,12 @@ button[onclick="voltar()"] { background: #ff4d4d; color: white; }
     margin-bottom: 10px;
     font-size: 14px;
     box-shadow: 4px 4px 0px #000;
-    word-wrap: break-word; /* Evita que textos longos estourem a caixa */
+    word-wrap: break-word;
 }
 
-/* 7. Tabela Responsiva (O "Pulo do Gato") */
 .table-container {
     width: 100%;
-    overflow-x: auto; /* Permite scroll horizontal em celulares */
+    overflow-x: auto; 
     -webkit-overflow-scrolling: touch;
     margin: 20px 0;
     border: 3px solid #000;
@@ -129,7 +122,7 @@ button[onclick="voltar()"] { background: #ff4d4d; color: white; }
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 500px; /* Impede que a tabela fique espremida demais */
+    min-width: 500px;
 }
 
 th {
@@ -148,7 +141,6 @@ td {
     background: #fff;
 }
 
-/* 8. Resumo e Total */
 .total-area {
     margin-top: 20px;
     text-align: right;
@@ -157,7 +149,7 @@ td {
 .total-area h3 {
     font-size: clamp(1.2rem, 5vw, 1.8rem);
     background: #fff;
-    display: block; /* Largura total no mobile */
+    display: block; 
     padding: 10px;
     border: 3px solid #000;
 }
@@ -170,29 +162,25 @@ td {
     display: block;
 }
 
-/* 9. Media Queries (Ajustes para Telas Maiores) */
-
-/* Para Tablets (iPad e similares) */
 @media (min-width: 600px) {
     body { padding: 40px 20px; }
     
     .container {
         padding: 30px;
-        box-shadow: 10px 10px 0px #000; /* Sombra "estilosa" no desktop */
+        box-shadow: 10px 10px 0px #000; 
     }
 
     button { font-size: 16px; }
 
     .total-area h3 {
-        display: inline-block; /* Volta a ser compacto no desktop */
+        display: inline-block; 
         padding: 10px 20px;
     }
 }
 
-/* Para Notebooks e Desktops */
 @media (min-width: 1024px) {
     .container {
-        max-width: 750px; /* Levemente maior para telas de notebook */
+        max-width: 750px; 
     }
     
     input:hover, select:hover {
@@ -200,7 +188,6 @@ td {
     }
 }
 
-/* Ajuste para Impressão */
 @media print {
     body { background: white; padding: 0; }
     .container { box-shadow: none; border: 1px solid #000; width: 100%; max-width: 100%; }
